@@ -1,0 +1,61 @@
+# ==============================================================================
+# Inventory Agent — .gitignore
+# ==============================================================================
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.ipynb_checkpoints/
+
+# --- Virtual envs -------------------------------------------------------------
+.venv/
+venv/
+env/
+# Nota: uv.lock SÍ se versiona (instalaciones reproducibles). No lo ignores.
+
+# --- Secrets / entorno --------------------------------------------------------
+# Se versiona .env.example (plantilla); nunca el .env real con credenciales.
+.env
+.env.local
+.env.*.local
+.streamlit/secrets.toml
+
+# --- Logs y artefactos de ejecución -------------------------------------------
+logs/
+*.log
+
+# --- Datos persistentes de la infra (volúmenes / bind mounts) -----------------
+# Generados por Docker; pueden ser root-owned. Nunca al repo.
+phoenix_data/
+postgres_data/
+qdrant_data/
+odoo_data/
+docker/phoenix_data/
+docker/postgres_data/
+docker/qdrant_data/
+docker/odoo_data/
+
+# --- Cachés de modelos locales (FastEmbed / HuggingFace, si caen en el repo) ---
+.cache/
+.fastembed_cache/
+
+# --- Editor / SO --------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
